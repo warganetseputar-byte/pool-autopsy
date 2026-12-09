@@ -1,0 +1,6 @@
+[AVOID  ] MOONX (synthetic)                risk=100.0/100 coverage=100.0%  pool=MOCKpoolRug1111111111111111111111111111111
+[WATCH  ] ORBIT (synthetic)                risk= 30.0/100 coverage=100.0%  pool=MOCKpoolMid2222222222222222222222222222222
+[REVIEW ] HARBOR (synthetic)               risk=  0.0/100 coverage=100.0%  pool=MOCKpoolCalm333333333333333333333333333333
+[ABSTAIN] GHOST (synthetic, sparse data)   risk=  n/a    coverage=  0.0%  pool=MOCKpoolSparse44444444444444444444444444444
+
+Wrote report.html, evidence.json and 4 memos to examples

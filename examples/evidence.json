@@ -1,0 +1,512 @@
+[
+  {
+    "snapshot": {
+      "pool_address": "MOCKpoolRug1111111111111111111111111111111",
+      "base_symbol": "MOONX (synthetic)",
+      "base_mint": "MOCKmintRug11111111111111111111111111111111",
+      "dex": "MockDEX",
+      "source": "mock:synthetic-fixture(data/mock_pools.json)",
+      "reserve_usd": 3200,
+      "volume_h24_usd": 48000,
+      "fdv_usd": 2400000,
+      "price_usd": 0.0024,
+      "price_change_h1_pct": -38.5,
+      "price_change_h24_pct": 412.0,
+      "txns_h24_buys": 210,
+      "txns_h24_sells": 490,
+      "pool_created_at": "2026-12-09T15:21:32.779200+00:00",
+      "mint_authority_active": true,
+      "freeze_authority_active": true,
+      "top10_holder_share_pct": 71.4,
+      "rpc_source": "mock:synthetic-fixture"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Mint authority is still active: supply can be inflated after you buy.",
+        "evidence": {
+          "mint_authority_active": true,
+          "source": "mock:synthetic-fixture"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "risk",
+        "points": 10,
+        "max_points": 10,
+        "claim": "Freeze authority is still active: token accounts can be frozen.",
+        "evidence": {
+          "freeze_authority_active": true,
+          "source": "mock:synthetic-fixture"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $3,200; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 3200,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "risk",
+        "points": 16,
+        "max_points": 16,
+        "claim": "Top-10 token accounts hold 71.4% of supply \u2014 a few wallets can move the price alone.",
+        "evidence": {
+          "top10_holder_share_pct": 71.4,
+          "source": "mock:synthetic-fixture",
+          "note": "includes pool vaults/LP accounts; treat as an upper bound"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "risk",
+        "points": 12,
+        "max_points": 12,
+        "claim": "FDV $2,400,000 is 750.0x the $3,200 reserve; paper valuation rests on thin liquidity.",
+        "evidence": {
+          "fdv_usd": 2400000,
+          "reserve_in_usd": 3200,
+          "ratio": 750.0,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "risk",
+        "points": 10,
+        "max_points": 10,
+        "claim": "24h volume $48,000 is 15.0x the reserve in one day \u2014 churn consistent with wash trading or frantic exit.",
+        "evidence": {
+          "volume_h24_usd": 48000,
+          "reserve_in_usd": 3200,
+          "churn_x": 15.0,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "490 of 700 trades in 24h were sells (70%).",
+        "evidence": {
+          "buys_h24": 210,
+          "sells_h24": 490,
+          "sell_share_pct": 70.0,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.7h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T15:21:32.779200+00:00",
+          "age_hours": 0.7,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      }
+    ],
+    "risk_score": 100.0,
+    "coverage_pct": 100.0,
+    "decision": "AVOID",
+    "counter_evidence": [
+      "No mitigating evidence was found in the evaluated fields."
+    ],
+    "evidence_hash": "575407fcea86068f9ecdda729f7155171815c639cfe54b707a548a0595981dcf"
+  },
+  {
+    "snapshot": {
+      "pool_address": "MOCKpoolMid2222222222222222222222222222222",
+      "base_symbol": "ORBIT (synthetic)",
+      "base_mint": "MOCKmintMid22222222222222222222222222222222",
+      "dex": "MockDEX",
+      "source": "mock:synthetic-fixture(data/mock_pools.json)",
+      "reserve_usd": 42000,
+      "volume_h24_usd": 61000,
+      "fdv_usd": 900000,
+      "price_usd": 0.09,
+      "price_change_h1_pct": 4.2,
+      "price_change_h24_pct": 18.0,
+      "txns_h24_buys": 320,
+      "txns_h24_sells": 300,
+      "pool_created_at": "2026-12-08T10:03:32.779200+00:00",
+      "mint_authority_active": false,
+      "freeze_authority_active": true,
+      "top10_holder_share_pct": 44.0,
+      "rpc_source": "mock:synthetic-fixture"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "mock:synthetic-fixture"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "risk",
+        "points": 10,
+        "max_points": 10,
+        "claim": "Freeze authority is still active: token accounts can be frozen.",
+        "evidence": {
+          "freeze_authority_active": true,
+          "source": "mock:synthetic-fixture"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 6,
+        "max_points": 18,
+        "claim": "Pool reserve is $42,000; exit slippage risk is moderate (<$100k).",
+        "evidence": {
+          "reserve_in_usd": 42000,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "risk",
+        "points": 10,
+        "max_points": 16,
+        "claim": "Top-10 token accounts hold 44.0% of supply \u2014 a few wallets can move the price alone.",
+        "evidence": {
+          "top10_holder_share_pct": 44.0,
+          "source": "mock:synthetic-fixture",
+          "note": "includes pool vaults/LP accounts; treat as an upper bound"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "risk",
+        "points": 4,
+        "max_points": 12,
+        "claim": "FDV $900,000 is 21.4x the $42,000 reserve; paper valuation rests on thin liquidity.",
+        "evidence": {
+          "fdv_usd": 900000,
+          "reserve_in_usd": 42000,
+          "ratio": 21.43,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $61,000 is 1.5x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 61000,
+          "reserve_in_usd": 42000,
+          "churn_x": 1.45,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "300 of 620 trades in 24h were sells (48%).",
+        "evidence": {
+          "buys_h24": 320,
+          "sells_h24": 300,
+          "sell_share_pct": 48.4,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "Pool is 30.0h old.",
+        "evidence": {
+          "pool_created_at": "2026-12-08T10:03:32.779200+00:00",
+          "age_hours": 30.0,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      }
+    ],
+    "risk_score": 30.0,
+    "coverage_pct": 100.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "24h volume $61,000 is 1.5x the reserve in one day.",
+      "300 of 620 trades in 24h were sells (48%).",
+      "Pool is 30.0h old.",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "01bc99ca5c5459991727f5d3e776ec3a00c828c4295b2acdc24d67019484dec5"
+  },
+  {
+    "snapshot": {
+      "pool_address": "MOCKpoolCalm333333333333333333333333333333",
+      "base_symbol": "HARBOR (synthetic)",
+      "base_mint": "MOCKmintCalm3333333333333333333333333333333",
+      "dex": "MockDEX",
+      "source": "mock:synthetic-fixture(data/mock_pools.json)",
+      "reserve_usd": 260000,
+      "volume_h24_usd": 180000,
+      "fdv_usd": 1500000,
+      "price_usd": 0.15,
+      "price_change_h1_pct": 0.8,
+      "price_change_h24_pct": 3.1,
+      "txns_h24_buys": 540,
+      "txns_h24_sells": 500,
+      "pool_created_at": "2026-12-05T16:03:32.779200+00:00",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": 19.5,
+      "rpc_source": "mock:synthetic-fixture"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "mock:synthetic-fixture"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "mock:synthetic-fixture"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Pool reserve is $260,000; exit slippage risk is low (>= $100k).",
+        "evidence": {
+          "reserve_in_usd": 260000,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 16,
+        "claim": "Top-10 token accounts hold 19.5% of supply.",
+        "evidence": {
+          "top10_holder_share_pct": 19.5,
+          "source": "mock:synthetic-fixture",
+          "note": "includes pool vaults/LP accounts; treat as an upper bound"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $1,500,000 is 5.8x the reserve.",
+        "evidence": {
+          "fdv_usd": 1500000,
+          "reserve_in_usd": 260000,
+          "ratio": 5.77,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $180,000 is 0.7x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 180000,
+          "reserve_in_usd": 260000,
+          "churn_x": 0.69,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "500 of 1040 trades in 24h were sells (48%).",
+        "evidence": {
+          "buys_h24": 540,
+          "sells_h24": 500,
+          "sell_share_pct": 48.1,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "Pool is 96.0h old.",
+        "evidence": {
+          "pool_created_at": "2026-12-05T16:03:32.779200+00:00",
+          "age_hours": 96.0,
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      }
+    ],
+    "risk_score": 0.0,
+    "coverage_pct": 100.0,
+    "decision": "REVIEW",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "Pool reserve is $260,000; exit slippage risk is low (>= $100k).",
+      "Top-10 token accounts hold 19.5% of supply.",
+      "FDV $1,500,000 is 5.8x the reserve.",
+      "24h volume $180,000 is 0.7x the reserve in one day.",
+      "500 of 1040 trades in 24h were sells (48%).",
+      "Pool is 96.0h old.",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "1d3b721c8697cc5239a81c5e1e87af7ab667d68abf9bdc0ce50652a9a49eb750"
+  },
+  {
+    "snapshot": {
+      "pool_address": "MOCKpoolSparse44444444444444444444444444444",
+      "base_symbol": "GHOST (synthetic, sparse data)",
+      "base_mint": "MOCKmintSparse444444444444444444444444444444",
+      "dex": "MockDEX",
+      "source": "mock:synthetic-fixture(data/mock_pools.json)",
+      "reserve_usd": null,
+      "volume_h24_usd": null,
+      "fdv_usd": null,
+      "price_usd": null,
+      "price_change_h1_pct": null,
+      "price_change_h24_pct": null,
+      "txns_h24_buys": null,
+      "txns_h24_sells": null,
+      "pool_created_at": null,
+      "mint_authority_active": null,
+      "freeze_authority_active": null,
+      "top10_holder_share_pct": null,
+      "rpc_source": "mock:synthetic-fixture"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 18,
+        "claim": "Cannot evaluate mint_authority: `mint_authority` was not returned by the source.",
+        "evidence": {
+          "missing_field": "mint_authority",
+          "source": "mock:synthetic-fixture"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 10,
+        "claim": "Cannot evaluate freeze_authority: `freeze_authority` was not returned by the source.",
+        "evidence": {
+          "missing_field": "freeze_authority",
+          "source": "mock:synthetic-fixture"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 18,
+        "claim": "Cannot evaluate liquidity_depth: `reserve_in_usd` was not returned by the source.",
+        "evidence": {
+          "missing_field": "reserve_in_usd",
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "mock:synthetic-fixture"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 12,
+        "claim": "Cannot evaluate fdv_vs_liquidity: `fdv_usd/reserve_in_usd` was not returned by the source.",
+        "evidence": {
+          "missing_field": "fdv_usd/reserve_in_usd",
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 10,
+        "claim": "Cannot evaluate volume_churn: `volume_usd.h24/reserve_in_usd` was not returned by the source.",
+        "evidence": {
+          "missing_field": "volume_usd.h24/reserve_in_usd",
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 8,
+        "claim": "Cannot evaluate sell_pressure: `transactions.h24.buys/sells` was not returned by the source.",
+        "evidence": {
+          "missing_field": "transactions.h24.buys/sells",
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 8,
+        "claim": "Cannot evaluate pool_age: `pool_created_at` was not returned by the source.",
+        "evidence": {
+          "missing_field": "pool_created_at",
+          "source": "mock:synthetic-fixture(data/mock_pools.json)"
+        }
+      }
+    ],
+    "risk_score": 0.0,
+    "coverage_pct": 0.0,
+    "decision": "ABSTAIN",
+    "counter_evidence": [],
+    "evidence_hash": "18011659a7b339fb3a6a31905c1bc95d1b32b0495e87efce38e0fd9c725b0c30"
+  }
+]
