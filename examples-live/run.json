@@ -1,0 +1,14 @@
+{
+  "generated_at_utc": "2026-12-09T16:14:56.064762+00:00",
+  "pool_count": 20,
+  "decisions": {
+    "WATCH": 18,
+    "REVIEW": 2
+  },
+  "sources": [
+    "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+  ],
+  "rpc_sources": [
+    "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+  ]
+}

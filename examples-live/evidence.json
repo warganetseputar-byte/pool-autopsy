@@ -1,0 +1,2612 @@
+[
+  {
+    "snapshot": {
+      "pool_address": "6q1iCfDBtzEzv9VZ7bB3feF1fLxgUDR97rwGaSJYjPy2",
+      "base_symbol": "titsbuttas",
+      "base_mint": "DLuoLSGgpGgPNRRgYbmz16s9TJYpBSGvGVKNmEAUiyEr",
+      "dex": "Meteora DAMM V2",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 1.9957,
+      "volume_h24_usd": 1.2625880344,
+      "fdv_usd": 94179.43565,
+      "price_usd": 0.00019382812415568893,
+      "price_change_h1_pct": 64.099,
+      "price_change_h24_pct": 64.099,
+      "txns_h24_buys": 8,
+      "txns_h24_sells": 0,
+      "pool_created_at": "2026-12-09T16:10:05Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $2; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 1.9957,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "risk",
+        "points": 12,
+        "max_points": 12,
+        "claim": "FDV $94,179 is 47191.2x the $2 reserve; paper valuation rests on thin liquidity.",
+        "evidence": {
+          "fdv_usd": 94179.43565,
+          "reserve_in_usd": 1.9957,
+          "ratio": 47191.18,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $1 is 0.6x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 1.2625880344,
+          "reserve_in_usd": 1.9957,
+          "churn_x": 0.63,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "0 of 8 trades in 24h were sells (0%).",
+        "evidence": {
+          "buys_h24": 8,
+          "sells_h24": 0,
+          "sell_share_pct": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:10:05Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 45.2,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "24h volume $1 is 0.6x the reserve in one day.",
+      "0 of 8 trades in 24h were sells (0%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "faa03d8aec99fbf8039e1312c44000c0ca79b40aea01cc8389e1025e3f135502"
+  },
+  {
+    "snapshot": {
+      "pool_address": "BenLLa8cLoEKMuKb6WzY8YbG9nFf6iLKYM9Ars7u6GH",
+      "base_symbol": "titsbuttas",
+      "base_mint": "DLuoLSGgpGgPNRRgYbmz16s9TJYpBSGvGVKNmEAUiyEr",
+      "dex": "Meteora DBC",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 0.0,
+      "volume_h24_usd": 0.03108188379,
+      "fdv_usd": 0.1561886433,
+      "price_usd": 1.561886432798506e-10,
+      "price_change_h1_pct": 0.0,
+      "price_change_h24_pct": 0.0,
+      "txns_h24_buys": 1,
+      "txns_h24_sells": 0,
+      "pool_created_at": "2026-12-09T16:10:05Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $0; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 12,
+        "claim": "Cannot evaluate fdv_vs_liquidity: `fdv_usd/reserve_in_usd` was not returned by the source.",
+        "evidence": {
+          "missing_field": "fdv_usd/reserve_in_usd",
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 10,
+        "claim": "Cannot evaluate volume_churn: `volume_usd.h24/reserve_in_usd` was not returned by the source.",
+        "evidence": {
+          "missing_field": "volume_usd.h24/reserve_in_usd",
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "0 of 1 trades in 24h were sells (0%).",
+        "evidence": {
+          "buys_h24": 1,
+          "sells_h24": 0,
+          "sell_share_pct": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:10:05Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 41.9,
+    "coverage_pct": 62.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "0 of 1 trades in 24h were sells (0%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "9a0d19152acdf654019fe9b3ec236d04e194e752d5ee6a1d005da9d8267f7304"
+  },
+  {
+    "snapshot": {
+      "pool_address": "CUQsniWGS25puvHDA6VQF2PMtVWBecodN1XQ2CNq57Ud",
+      "base_symbol": "111",
+      "base_mint": "8Uixz2nUTEGFLMFoG6SD89TJftRL8iGvA2nfmt8Wpump",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 1556.49874963355,
+      "volume_h24_usd": 3.0799064942,
+      "fdv_usd": 1972.046216,
+      "price_usd": 1.97204621596573e-06,
+      "price_change_h1_pct": 0.0,
+      "price_change_h24_pct": 0.0,
+      "txns_h24_buys": 0,
+      "txns_h24_sells": 1,
+      "pool_created_at": "2026-12-09T16:10:24Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $1,556; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 1556.49874963355,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $1,972 is 1.3x the reserve.",
+        "evidence": {
+          "fdv_usd": 1972.046216,
+          "reserve_in_usd": 1556.49874963355,
+          "ratio": 1.27,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $3 is 0.0x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 3.0799064942,
+          "reserve_in_usd": 1556.49874963355,
+          "churn_x": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "1 of 1 trades in 24h were sells (100%).",
+        "evidence": {
+          "buys_h24": 0,
+          "sells_h24": 1,
+          "sell_share_pct": 100.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:10:24Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 40.5,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $1,972 is 1.3x the reserve.",
+      "24h volume $3 is 0.0x the reserve in one day.",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "3d9b0b99f9d7889e52b10f47524e87a5460c44b6dccaf2ae4a4f8a79499bd624"
+  },
+  {
+    "snapshot": {
+      "pool_address": "H5aZo9ff8H3s2Sn1Fep4RyEuzSkuETV69mMX5PmpMRR9",
+      "base_symbol": "titsbuttas",
+      "base_mint": "DLuoLSGgpGgPNRRgYbmz16s9TJYpBSGvGVKNmEAUiyEr",
+      "dex": "PumpSwap",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 12781.9272326741,
+      "volume_h24_usd": 0.4183819183,
+      "fdv_usd": 236602.0377,
+      "price_usd": 0.00023806173756949305,
+      "price_change_h1_pct": 0.0,
+      "price_change_h24_pct": 0.0,
+      "txns_h24_buys": 0,
+      "txns_h24_sells": 1,
+      "pool_created_at": "2026-12-09T16:10:14Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 12,
+        "max_points": 18,
+        "claim": "Pool reserve is $12,782; exit slippage risk is high (<$25k).",
+        "evidence": {
+          "reserve_in_usd": 12781.9272326741,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "risk",
+        "points": 4,
+        "max_points": 12,
+        "claim": "FDV $236,602 is 18.5x the $12,782 reserve; paper valuation rests on thin liquidity.",
+        "evidence": {
+          "fdv_usd": 236602.0377,
+          "reserve_in_usd": 12781.9272326741,
+          "ratio": 18.51,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $0 is 0.0x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 0.4183819183,
+          "reserve_in_usd": 12781.9272326741,
+          "churn_x": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "1 of 1 trades in 24h were sells (100%).",
+        "evidence": {
+          "buys_h24": 0,
+          "sells_h24": 1,
+          "sell_share_pct": 100.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:10:14Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 38.1,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "24h volume $0 is 0.0x the reserve in one day.",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "899bb2bc969b4abab899cc09eb76fccf8cf105d27ba1ccbdb4e38d294f3ea7f9"
+  },
+  {
+    "snapshot": {
+      "pool_address": "4GrD5FDzQ68U2gehgCbMBu3D1i37uUecRWcUG7saFu5f",
+      "base_symbol": "SCRVAN",
+      "base_mint": "HaLcgh3MdsE11G6R5kRXsL45AeJG7bzeYy5qjNG5pump",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 1388.70080140609,
+      "volume_h24_usd": 0.5219415649,
+      "fdv_usd": 3501.97682,
+      "price_usd": 1.7509884100193432e-06,
+      "price_change_h1_pct": 0.0,
+      "price_change_h24_pct": 0.0,
+      "txns_h24_buys": 1,
+      "txns_h24_sells": 0,
+      "pool_created_at": "2026-12-09T16:10:16Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $1,389; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 1388.70080140609,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $3,502 is 2.5x the reserve.",
+        "evidence": {
+          "fdv_usd": 3501.97682,
+          "reserve_in_usd": 1388.70080140609,
+          "ratio": 2.52,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $1 is 0.0x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 0.5219415649,
+          "reserve_in_usd": 1388.70080140609,
+          "churn_x": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "0 of 1 trades in 24h were sells (0%).",
+        "evidence": {
+          "buys_h24": 1,
+          "sells_h24": 0,
+          "sell_share_pct": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:10:16Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 31.0,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $3,502 is 2.5x the reserve.",
+      "24h volume $1 is 0.0x the reserve in one day.",
+      "0 of 1 trades in 24h were sells (0%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "a5959303aa675bbc1a7205081fd2eddeab0f2a9c4449e41c5ec4d3defc18d58d"
+  },
+  {
+    "snapshot": {
+      "pool_address": "BMLWzePavd7zctSmVLkEsDxqqLCGZHBjaqBQpE4zhdG6",
+      "base_symbol": "MAYHEM G",
+      "base_mint": "3XoQFsVgPsaZ6ScwZKVZdcSr8iZwBxXMCtDRQWQqpump",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 1388.6656,
+      "volume_h24_usd": 4.1112162252,
+      "fdv_usd": 3503.858988,
+      "price_usd": 4.378866188800487e-07,
+      "price_change_h1_pct": 0.276,
+      "price_change_h24_pct": 0.276,
+      "txns_h24_buys": 2,
+      "txns_h24_sells": 0,
+      "pool_created_at": "2026-12-09T16:10:10Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $1,389; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 1388.6656,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $3,504 is 2.5x the reserve.",
+        "evidence": {
+          "fdv_usd": 3503.858988,
+          "reserve_in_usd": 1388.6656,
+          "ratio": 2.52,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $4 is 0.0x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 4.1112162252,
+          "reserve_in_usd": 1388.6656,
+          "churn_x": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "0 of 2 trades in 24h were sells (0%).",
+        "evidence": {
+          "buys_h24": 2,
+          "sells_h24": 0,
+          "sell_share_pct": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:10:10Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 31.0,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $3,504 is 2.5x the reserve.",
+      "24h volume $4 is 0.0x the reserve in one day.",
+      "0 of 2 trades in 24h were sells (0%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "88fbf0dda0baad4008a5e5d35277894e61f998869463bb2f565b701de7638846"
+  },
+  {
+    "snapshot": {
+      "pool_address": "3T3tcwVWLJbiogLYfYoL2DQ81baJ9fLoLasSmbzSpv5M",
+      "base_symbol": "TopG",
+      "base_mint": "FWuEjjvvufmZGLRb1Vzz66c1x4KUxopYYt43i6Wpump",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 1383.75957269652,
+      "volume_h24_usd": 0.1233016002,
+      "fdv_usd": 1744.780909,
+      "price_usd": 1.7447809089992191e-06,
+      "price_change_h1_pct": -0.059,
+      "price_change_h24_pct": -0.059,
+      "txns_h24_buys": 1,
+      "txns_h24_sells": 1,
+      "pool_created_at": "2026-12-09T16:10:09Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $1,384; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 1383.75957269652,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $1,745 is 1.3x the reserve.",
+        "evidence": {
+          "fdv_usd": 1744.780909,
+          "reserve_in_usd": 1383.75957269652,
+          "ratio": 1.26,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $0 is 0.0x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 0.1233016002,
+          "reserve_in_usd": 1383.75957269652,
+          "churn_x": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "1 of 2 trades in 24h were sells (50%).",
+        "evidence": {
+          "buys_h24": 1,
+          "sells_h24": 1,
+          "sell_share_pct": 50.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:10:09Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 31.0,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $1,745 is 1.3x the reserve.",
+      "24h volume $0 is 0.0x the reserve in one day.",
+      "1 of 2 trades in 24h were sells (50%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "d10879a224d449d96317639e32bd6a7bcc279530141cc06a51b04330cca9870a"
+  },
+  {
+    "snapshot": {
+      "pool_address": "7NaTEc92V4B2ReWaNVxYDgrzRcoi2URTYLaLcMBGVaKC",
+      "base_symbol": "TopG",
+      "base_mint": "2j4SvTyzAwusGGhJYw6VNqQC1Ktj5xHnr9ccmZ5Npump",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 1382.9217,
+      "volume_h24_usd": 0.01232320309,
+      "fdv_usd": 1744.678557,
+      "price_usd": 1.7446785569407577e-06,
+      "price_change_h1_pct": 0.043,
+      "price_change_h24_pct": 0.043,
+      "txns_h24_buys": 1,
+      "txns_h24_sells": 1,
+      "pool_created_at": "2026-12-09T16:10:09Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $1,383; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 1382.9217,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $1,745 is 1.3x the reserve.",
+        "evidence": {
+          "fdv_usd": 1744.678557,
+          "reserve_in_usd": 1382.9217,
+          "ratio": 1.26,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $0 is 0.0x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 0.01232320309,
+          "reserve_in_usd": 1382.9217,
+          "churn_x": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "1 of 2 trades in 24h were sells (50%).",
+        "evidence": {
+          "buys_h24": 1,
+          "sells_h24": 1,
+          "sell_share_pct": 50.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:10:09Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 31.0,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $1,745 is 1.3x the reserve.",
+      "24h volume $0 is 0.0x the reserve in one day.",
+      "1 of 2 trades in 24h were sells (50%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "81d19fe02641427a129bc3f7a8c0a3ad9f3e2245fa748033c9f49e769057f8ec"
+  },
+  {
+    "snapshot": {
+      "pool_address": "CksZgX7Ub3NSqLUUkQckAYqR3L8f3aPaYPY3aYRZbd6r",
+      "base_symbol": "LaMisery",
+      "base_mint": "7gihJoBpV4PMR8QUGXnXLasCsH1PLYF8QBLdf54zpump",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 1423.9838,
+      "volume_h24_usd": 35.3681921524,
+      "fdv_usd": 3591.970008,
+      "price_usd": 1.5015232509549788e-06,
+      "price_change_h1_pct": 1.342,
+      "price_change_h24_pct": 1.342,
+      "txns_h24_buys": 1,
+      "txns_h24_sells": 1,
+      "pool_created_at": "2026-12-09T16:10:09Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $1,424; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 1423.9838,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $3,592 is 2.5x the reserve.",
+        "evidence": {
+          "fdv_usd": 3591.970008,
+          "reserve_in_usd": 1423.9838,
+          "ratio": 2.52,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $35 is 0.0x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 35.3681921524,
+          "reserve_in_usd": 1423.9838,
+          "churn_x": 0.02,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "1 of 2 trades in 24h were sells (50%).",
+        "evidence": {
+          "buys_h24": 1,
+          "sells_h24": 1,
+          "sell_share_pct": 50.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:10:09Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 31.0,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $3,592 is 2.5x the reserve.",
+      "24h volume $35 is 0.0x the reserve in one day.",
+      "1 of 2 trades in 24h were sells (50%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "194123ab7b42b5ff925bfdcc552395067c0722d4f03728786f42bf5332f3af53"
+  },
+  {
+    "snapshot": {
+      "pool_address": "BaAoiCuirQGukGeYPzcjAq2WvPzqZpAyjmVDT4DKNscc",
+      "base_symbol": "111",
+      "base_mint": "5HLviYU3rB5qvdcMyTcs4teJHBsVKceeihdJ3vhopump",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 1914.9706,
+      "volume_h24_usd": 1103.366464732,
+      "fdv_usd": 2332.77518,
+      "price_usd": 1.9708492710198205e-06,
+      "price_change_h1_pct": 5.665,
+      "price_change_h24_pct": 5.665,
+      "txns_h24_buys": 12,
+      "txns_h24_sells": 9,
+      "pool_created_at": "2026-12-09T16:10:07Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $1,915; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 1914.9706,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $2,333 is 1.2x the reserve.",
+        "evidence": {
+          "fdv_usd": 2332.77518,
+          "reserve_in_usd": 1914.9706,
+          "ratio": 1.22,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $1,103 is 0.6x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 1103.366464732,
+          "reserve_in_usd": 1914.9706,
+          "churn_x": 0.58,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "9 of 21 trades in 24h were sells (43%).",
+        "evidence": {
+          "buys_h24": 12,
+          "sells_h24": 9,
+          "sell_share_pct": 42.9,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:10:07Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 31.0,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $2,333 is 1.2x the reserve.",
+      "24h volume $1,103 is 0.6x the reserve in one day.",
+      "9 of 21 trades in 24h were sells (43%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "16523b54181fbacb5bf307576fe7fd000867aa2edc65e6897bcaf1a9034976b5"
+  },
+  {
+    "snapshot": {
+      "pool_address": "4PVQhkTLQi9BMn4kGWu2x4We1bfStKuSoLVzWpg4APso",
+      "base_symbol": "BILLY",
+      "base_mint": "Cx1Y1UagV48oxdDZqoMPraWSJWGJasxZVocTL8oewU3U",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 2741.7078,
+      "volume_h24_usd": 2657.866676079,
+      "fdv_usd": 5423.522649,
+      "price_usd": 3.5898253227376675e-06,
+      "price_change_h1_pct": 54.109,
+      "price_change_h24_pct": 54.109,
+      "txns_h24_buys": 23,
+      "txns_h24_sells": 7,
+      "pool_created_at": "2026-12-09T16:10:05Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $2,742; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 2741.7078,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $5,424 is 2.0x the reserve.",
+        "evidence": {
+          "fdv_usd": 5423.522649,
+          "reserve_in_usd": 2741.7078,
+          "ratio": 1.98,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $2,658 is 1.0x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 2657.866676079,
+          "reserve_in_usd": 2741.7078,
+          "churn_x": 0.97,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "7 of 30 trades in 24h were sells (23%).",
+        "evidence": {
+          "buys_h24": 23,
+          "sells_h24": 7,
+          "sell_share_pct": 23.3,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:10:05Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 31.0,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $5,424 is 2.0x the reserve.",
+      "24h volume $2,658 is 1.0x the reserve in one day.",
+      "7 of 30 trades in 24h were sells (23%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "f41b621de065435651df10bcaef3830cea23ff6533583f51340139c1f33f741e"
+  },
+  {
+    "snapshot": {
+      "pool_address": "BBHhZi1PoMVULAbGoGHgRWX3HNNXWEjXkCHtiCzAEZDw",
+      "base_symbol": "OTTER",
+      "base_mint": "GaHnHsRz1HGKqRNZZ89ayrMVvz1ag2cv72d8vrobpump",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 1157.8346,
+      "volume_h24_usd": 9.3644916542,
+      "fdv_usd": 2920.55196,
+      "price_usd": 3.3992535754080798e-06,
+      "price_change_h1_pct": -16.842,
+      "price_change_h24_pct": -16.842,
+      "txns_h24_buys": 4,
+      "txns_h24_sells": 1,
+      "pool_created_at": "2026-12-09T16:10:03Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $1,158; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 1157.8346,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $2,921 is 2.5x the reserve.",
+        "evidence": {
+          "fdv_usd": 2920.55196,
+          "reserve_in_usd": 1157.8346,
+          "ratio": 2.52,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $9 is 0.0x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 9.3644916542,
+          "reserve_in_usd": 1157.8346,
+          "churn_x": 0.01,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "1 of 5 trades in 24h were sells (20%).",
+        "evidence": {
+          "buys_h24": 4,
+          "sells_h24": 1,
+          "sell_share_pct": 20.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:10:03Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 31.0,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $2,921 is 2.5x the reserve.",
+      "24h volume $9 is 0.0x the reserve in one day.",
+      "1 of 5 trades in 24h were sells (20%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "6cfa54cb3fc42a2534d47e6749c5177765056dba10f0437bd8156b7215571804"
+  },
+  {
+    "snapshot": {
+      "pool_address": "GNQ4MwGLHZiMwNNV36yL2jWNewV6p19R1CKPHw779YLD",
+      "base_symbol": "WENBOX",
+      "base_mint": "71c47qjk2tgvV7cAGx2a64e6yVXRymNBQzarbcEbpump",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 2440.8228574847,
+      "volume_h24_usd": 33.9304909858,
+      "fdv_usd": 3077.572636,
+      "price_usd": 3.077572635839983e-06,
+      "price_change_h1_pct": 0.0,
+      "price_change_h24_pct": 0.0,
+      "txns_h24_buys": 1,
+      "txns_h24_sells": 0,
+      "pool_created_at": "2026-12-09T16:09:58Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $2,441; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 2440.8228574847,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $3,078 is 1.3x the reserve.",
+        "evidence": {
+          "fdv_usd": 3077.572636,
+          "reserve_in_usd": 2440.8228574847,
+          "ratio": 1.26,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $34 is 0.0x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 33.9304909858,
+          "reserve_in_usd": 2440.8228574847,
+          "churn_x": 0.01,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "0 of 1 trades in 24h were sells (0%).",
+        "evidence": {
+          "buys_h24": 1,
+          "sells_h24": 0,
+          "sell_share_pct": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:09:58Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 31.0,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $3,078 is 1.3x the reserve.",
+      "24h volume $34 is 0.0x the reserve in one day.",
+      "0 of 1 trades in 24h were sells (0%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "03d5b9a74e7cf2a71e919db9314611b80793bcfe1d71ec245fabce1dec0a2011"
+  },
+  {
+    "snapshot": {
+      "pool_address": "GBJPyWu7Mjf27uvxrhhA8YzSyZXMwPyhLJ4NEvzVD2pW",
+      "base_symbol": "if",
+      "base_mint": "G4PJbRN3UB1oL6tjHMH1up7fXqH6ofNu8nrVt21Zpump",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 2452.57685144529,
+      "volume_h24_usd": 5.9500863951,
+      "fdv_usd": 3092.392954,
+      "price_usd": 3.0923929535308207e-06,
+      "price_change_h1_pct": 0.0,
+      "price_change_h24_pct": 0.0,
+      "txns_h24_buys": 1,
+      "txns_h24_sells": 0,
+      "pool_created_at": "2026-12-09T16:09:58Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $2,453; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 2452.57685144529,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $3,092 is 1.3x the reserve.",
+        "evidence": {
+          "fdv_usd": 3092.392954,
+          "reserve_in_usd": 2452.57685144529,
+          "ratio": 1.26,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $6 is 0.0x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 5.9500863951,
+          "reserve_in_usd": 2452.57685144529,
+          "churn_x": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "0 of 1 trades in 24h were sells (0%).",
+        "evidence": {
+          "buys_h24": 1,
+          "sells_h24": 0,
+          "sell_share_pct": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:09:58Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 31.0,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $3,092 is 1.3x the reserve.",
+      "24h volume $6 is 0.0x the reserve in one day.",
+      "0 of 1 trades in 24h were sells (0%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "b28ae7ca4c1c75a66f16af47e35d9893cc3ec575214a7353d71609f506284924"
+  },
+  {
+    "snapshot": {
+      "pool_address": "FR4bmTggE2vTaRPMf9QmuDqzJUPmszDCthaD5tgsw1xG",
+      "base_symbol": "song",
+      "base_mint": "Af3ZzZ6rfMqvNCJ1YWJ6yY6Ur9g1ceKvS8NftAkRpump",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 1580.5864,
+      "volume_h24_usd": 13.0751582824,
+      "fdv_usd": 3994.409342,
+      "price_usd": 1.2517290498263684e-06,
+      "price_change_h1_pct": 14.011,
+      "price_change_h24_pct": 14.011,
+      "txns_h24_buys": 2,
+      "txns_h24_sells": 2,
+      "pool_created_at": "2026-12-09T16:09:58Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $1,581; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 1580.5864,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $3,994 is 2.5x the reserve.",
+        "evidence": {
+          "fdv_usd": 3994.409342,
+          "reserve_in_usd": 1580.5864,
+          "ratio": 2.53,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $13 is 0.0x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 13.0751582824,
+          "reserve_in_usd": 1580.5864,
+          "churn_x": 0.01,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "2 of 4 trades in 24h were sells (50%).",
+        "evidence": {
+          "buys_h24": 2,
+          "sells_h24": 2,
+          "sell_share_pct": 50.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:09:58Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 31.0,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $3,994 is 2.5x the reserve.",
+      "24h volume $13 is 0.0x the reserve in one day.",
+      "2 of 4 trades in 24h were sells (50%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "1ccffdff7c73470c7e1cb3f1ddde08201e39f34e8131a6acc9d1a187f8f504a4"
+  },
+  {
+    "snapshot": {
+      "pool_address": "CoZymezhENtWDYiuePoxuhMkjxRBpbbbeCC3Qe4MGFA3",
+      "base_symbol": "FHC",
+      "base_mint": "759Fxd1ZWxfQUidXKaV1gTQtGmAxDxvBDYub5GAgpump",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 1354.3515,
+      "volume_h24_usd": 81.071817589,
+      "fdv_usd": 3417.750128,
+      "price_usd": 1.7088750638419795e-06,
+      "price_change_h1_pct": -5.425,
+      "price_change_h24_pct": -5.425,
+      "txns_h24_buys": 3,
+      "txns_h24_sells": 3,
+      "pool_created_at": "2026-12-09T16:09:55Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $1,354; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 1354.3515,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $3,418 is 2.5x the reserve.",
+        "evidence": {
+          "fdv_usd": 3417.750128,
+          "reserve_in_usd": 1354.3515,
+          "ratio": 2.52,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $81 is 0.1x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 81.071817589,
+          "reserve_in_usd": 1354.3515,
+          "churn_x": 0.06,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "3 of 6 trades in 24h were sells (50%).",
+        "evidence": {
+          "buys_h24": 3,
+          "sells_h24": 3,
+          "sell_share_pct": 50.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:09:55Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 31.0,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $3,418 is 2.5x the reserve.",
+      "24h volume $81 is 0.1x the reserve in one day.",
+      "3 of 6 trades in 24h were sells (50%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "af85f1038037efedd2195a84a4d98a278cbe0b54e45eec49362d024cead6e955"
+  },
+  {
+    "snapshot": {
+      "pool_address": "1PsmSLCDM2GgxdHqmdJbftJyFjms1veXtZK4PztuHj5",
+      "base_symbol": "$Groktimu",
+      "base_mint": "FKaTt5xeuSZb2BuB228z3qTgc7DVXAdJWr4xBKQgpump",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 1061.0854,
+      "volume_h24_usd": 37.6286344505,
+      "fdv_usd": 2669.302896,
+      "price_usd": 6.515776431279423e-07,
+      "price_change_h1_pct": -24.063,
+      "price_change_h24_pct": -24.063,
+      "txns_h24_buys": 6,
+      "txns_h24_sells": 4,
+      "pool_created_at": "2026-12-09T16:09:55Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $1,061; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 1061.0854,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $2,669 is 2.5x the reserve.",
+        "evidence": {
+          "fdv_usd": 2669.302896,
+          "reserve_in_usd": 1061.0854,
+          "ratio": 2.52,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $38 is 0.0x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 37.6286344505,
+          "reserve_in_usd": 1061.0854,
+          "churn_x": 0.04,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "4 of 10 trades in 24h were sells (40%).",
+        "evidence": {
+          "buys_h24": 6,
+          "sells_h24": 4,
+          "sell_share_pct": 40.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:09:55Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 31.0,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $2,669 is 2.5x the reserve.",
+      "24h volume $38 is 0.0x the reserve in one day.",
+      "4 of 10 trades in 24h were sells (40%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "f640634052b2f547f4283488895703f7571fbb10956c2fa44d65d33ff06256a6"
+  },
+  {
+    "snapshot": {
+      "pool_address": "Hcnymq74pZzyoQ7FAjdyxwPxXP3PjRs2whmZWqdw8tQZ",
+      "base_symbol": "HAT",
+      "base_mint": "Hv1QLDhWr14Ji2uwNweRxGLSh5rccqJE75hvJvu3pump",
+      "dex": "Pump.fun",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 1398.5139,
+      "volume_h24_usd": 18.5157339357,
+      "fdv_usd": 1764.430385,
+      "price_usd": 1.7644303850174673e-06,
+      "price_change_h1_pct": 0.0,
+      "price_change_h24_pct": 0.0,
+      "txns_h24_buys": 1,
+      "txns_h24_sells": 0,
+      "pool_created_at": "2026-12-09T16:09:51Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 18,
+        "max_points": 18,
+        "claim": "Pool reserve is $1,399; exit slippage risk is severe (<$5k).",
+        "evidence": {
+          "reserve_in_usd": 1398.5139,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $1,764 is 1.3x the reserve.",
+        "evidence": {
+          "fdv_usd": 1764.430385,
+          "reserve_in_usd": 1398.5139,
+          "ratio": 1.26,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $19 is 0.0x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 18.5157339357,
+          "reserve_in_usd": 1398.5139,
+          "churn_x": 0.01,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "0 of 1 trades in 24h were sells (0%).",
+        "evidence": {
+          "buys_h24": 1,
+          "sells_h24": 0,
+          "sell_share_pct": 0.0,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:09:51Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 31.0,
+    "coverage_pct": 84.0,
+    "decision": "WATCH",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $1,764 is 1.3x the reserve.",
+      "24h volume $19 is 0.0x the reserve in one day.",
+      "0 of 1 trades in 24h were sells (0%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "0ce0bb19f375c503db943f3468d2aac11a0d51665d84c14be6f5b009c2f97526"
+  },
+  {
+    "snapshot": {
+      "pool_address": "24BEUGfAeyMkTebRJyuUsoqtUbgtPqkqFBoK8hk1x9qk",
+      "base_symbol": "BOB",
+      "base_mint": "Stex6pZSzFHzUnssoq96mL15jTJ6n4954XsmMrZC6fQ",
+      "dex": "PumpSwap",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 12029.0818,
+      "volume_h24_usd": 2239.9957170596,
+      "fdv_usd": 6877.83313,
+      "price_usd": 7.536661085814386e-06,
+      "price_change_h1_pct": 4.666,
+      "price_change_h24_pct": 4.666,
+      "txns_h24_buys": 17,
+      "txns_h24_sells": 9,
+      "pool_created_at": "2026-12-09T16:09:58Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 12,
+        "max_points": 18,
+        "claim": "Pool reserve is $12,029; exit slippage risk is high (<$25k).",
+        "evidence": {
+          "reserve_in_usd": 12029.0818,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $6,878 is 0.6x the reserve.",
+        "evidence": {
+          "fdv_usd": 6877.83313,
+          "reserve_in_usd": 12029.0818,
+          "ratio": 0.57,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $2,240 is 0.2x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 2239.9957170596,
+          "reserve_in_usd": 12029.0818,
+          "churn_x": 0.19,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "9 of 26 trades in 24h were sells (35%).",
+        "evidence": {
+          "buys_h24": 17,
+          "sells_h24": 9,
+          "sell_share_pct": 34.6,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:09:58Z",
+          "age_hours": 0.08,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 23.8,
+    "coverage_pct": 84.0,
+    "decision": "REVIEW",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $6,878 is 0.6x the reserve.",
+      "24h volume $2,240 is 0.2x the reserve in one day.",
+      "9 of 26 trades in 24h were sells (35%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "c6002dd5fcf8eca7113672fc648ce689dd5d7234677ea515bed5ee125d6dea8b"
+  },
+  {
+    "snapshot": {
+      "pool_address": "4YsPM8nFA8cyyK3vK9B27GjKN14RdiysLrXcjUgF3jnQ",
+      "base_symbol": "401K",
+      "base_mint": "A4MFegWy13iy5rumTBy3smFwzQ1iXP3pfHe3bqnQpump",
+      "dex": "PumpSwap",
+      "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools",
+      "reserve_usd": 10904.6008,
+      "volume_h24_usd": 5716.1628000678,
+      "fdv_usd": 32979.89013,
+      "price_usd": 2.4669224266547062e-05,
+      "price_change_h1_pct": 24.558,
+      "price_change_h24_pct": 24.558,
+      "txns_h24_buys": 215,
+      "txns_h24_sells": 83,
+      "pool_created_at": "2026-12-09T16:09:49Z",
+      "mint_authority_active": false,
+      "freeze_authority_active": false,
+      "top10_holder_share_pct": null,
+      "rpc_source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+    },
+    "findings": [
+      {
+        "rule": "mint_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 18,
+        "claim": "Mint authority is revoked (null): supply cannot be inflated via mint.",
+        "evidence": {
+          "mint_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "freeze_authority",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "Freeze authority is revoked (null).",
+        "evidence": {
+          "freeze_authority_active": false,
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "liquidity_depth",
+        "verdict": "risk",
+        "points": 12,
+        "max_points": 18,
+        "claim": "Pool reserve is $10,905; exit slippage risk is high (<$25k).",
+        "evidence": {
+          "reserve_in_usd": 10904.6008,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "holder_concentration",
+        "verdict": "unknown",
+        "points": 0.0,
+        "max_points": 16,
+        "claim": "Cannot evaluate holder_concentration: `top10_holder_share_pct` was not returned by the source.",
+        "evidence": {
+          "missing_field": "top10_holder_share_pct",
+          "source": "solana-json-rpc:getAccountInfo/getTokenLargestAccounts/getTokenSupply"
+        }
+      },
+      {
+        "rule": "fdv_vs_liquidity",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 12,
+        "claim": "FDV $32,980 is 3.0x the reserve.",
+        "evidence": {
+          "fdv_usd": 32979.89013,
+          "reserve_in_usd": 10904.6008,
+          "ratio": 3.02,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "volume_churn",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 10,
+        "claim": "24h volume $5,716 is 0.5x the reserve in one day.",
+        "evidence": {
+          "volume_h24_usd": 5716.1628000678,
+          "reserve_in_usd": 10904.6008,
+          "churn_x": 0.52,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "sell_pressure",
+        "verdict": "ok",
+        "points": 0,
+        "max_points": 8,
+        "claim": "83 of 298 trades in 24h were sells (28%).",
+        "evidence": {
+          "buys_h24": 215,
+          "sells_h24": 83,
+          "sell_share_pct": 27.9,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      },
+      {
+        "rule": "pool_age",
+        "verdict": "risk",
+        "points": 8,
+        "max_points": 8,
+        "claim": "Pool is 0.1h old \u2014 no track record; rug window is widest now.",
+        "evidence": {
+          "pool_created_at": "2026-12-09T16:09:49Z",
+          "age_hours": 0.09,
+          "source": "geckoterminal-public(no-key-fallback):onchain/networks/solana/new_pools"
+        }
+      }
+    ],
+    "risk_score": 23.8,
+    "coverage_pct": 84.0,
+    "decision": "REVIEW",
+    "counter_evidence": [
+      "Mint authority is revoked (null): supply cannot be inflated via mint.",
+      "Freeze authority is revoked (null).",
+      "FDV $32,980 is 3.0x the reserve.",
+      "24h volume $5,716 is 0.5x the reserve in one day.",
+      "83 of 298 trades in 24h were sells (28%).",
+      "A low risk score is absence of detected red flags, not evidence the token is a good investment."
+    ],
+    "evidence_hash": "5dc4bac8740264e43304dcc86a39027e55fe097899542875c034522f5adfc7da"
+  }
+]
